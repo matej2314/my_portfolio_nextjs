@@ -56,7 +56,7 @@
 			}
 		},
 		"skillsSection": {
-			"sectionIndex": "03",
+			"sectionIndex": "04",
 			"title": "Skills",
 			"subtitle": "Engineering competencies I bring to projects, and the tech stack—tools and frameworks I use in day-to-day work.",
 			"toolsSubsectionTitle": "Tech stack & tools",
@@ -97,7 +97,7 @@
 			}
 		},
 		"certsSection": {
-			"sectionIndex": "04",
+			"sectionIndex": "05",
 			"title": "Training & certifications",
 			"subtitle": "I complement courses and certificates with hands-on project work - from React and Node to security and databases. What matters most to me is connecting knowledge with real deployments.",
 			"fetchError": "Failed to load courses.",
@@ -111,7 +111,7 @@
 			}
 		},
 		"projectsSection": {
-			"sectionIndex": "05",
+			"sectionIndex": "03",
 			"title": "Projects",
 			"description": "Click a card - it expands into a full-screen project view over a dimmed page: goal, assumptions, gallery, and summary.",
 			"openDetails": "Open details →",
@@ -204,6 +204,7 @@
 		"assumptionsLabel": "Assumptions",
 		"metaDemo": "Demo",
 		"metaRepo": "Repo",
+		"continueReading": "Continue reading",
 		"galleryLabel": "Gallery",
 		"openLightbox": "Open image",
 		"closeLightbox": "Close gallery",

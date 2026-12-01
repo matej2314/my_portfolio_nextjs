@@ -76,7 +76,7 @@ export default function CoursesByCategoryGrid({ columns }: { columns: CoursesCol
 	const columnSteps = useMemo(() => buildColumnSteps(columnsReversed), [columnsReversed]);
 
 	return (
-		<div ref={gridRef} className='flex flex-col gap-10'>
+		<div ref={gridRef} className='flex flex-col gap-6'>
 			{columnsReversed.map((col, colIndex) => {
 				const { titleStep, itemSteps } = columnSteps[colIndex]!;
 				return (

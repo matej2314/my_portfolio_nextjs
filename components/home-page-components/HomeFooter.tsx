@@ -22,7 +22,7 @@ export default async function HomeFooter() {
 	];
 
 	return (
-		<footer className='w-full border-t border-line px-5 py-16 xl:px-10'>
+		<footer className='w-full border-t border-line px-5 pb-[26px] pt-8 xl:px-10'>
 			<div className='mx-auto grid w-full max-w-[1440px] grid-cols-2 gap-8 md:grid-cols-3 md:gap-8'>
 				<p className='col-span-2 font-mono text-xs tracking-wide text-ink-3 md:col-span-1'>
 					{`© ${date} ${t('homeFooter.copyright')}`}

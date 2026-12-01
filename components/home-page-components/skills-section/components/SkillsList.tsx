@@ -16,7 +16,7 @@ export default function SkillsList({ competenciesList }: { competenciesList: Ski
 
 	return (
 		<div ref={listRef} className='rounded-[var(--radius-shell)] border border-line bg-surface-1/50 p-1.5 shadow-ambient'>
-			<div className='rounded-[var(--radius-core)] border border-line-soft bg-surface-2 p-6 shadow-inner-top xl:p-8'>
+			<div className='rounded-[var(--radius-core)] border border-line-soft bg-surface-2 p-5 shadow-inner-top xl:p-6'>
 				<motion.h3
 					className='font-mono text-[0.6875rem] font-medium uppercase tracking-[0.2em] text-brand'
 					initial={reduced ? false : { opacity: 0, y: 10 }}
@@ -26,8 +26,8 @@ export default function SkillsList({ competenciesList }: { competenciesList: Ski
 					{t('competenciesSubsectionTitle')}
 				</motion.h3>
 
-				<motion.ol
-					className='mt-6 flex max-w-3xl flex-col gap-4'
+				<motion.ul
+					className='mt-4 flex max-w-3xl flex-col gap-3'
 					initial={reduced ? false : 'hidden'}
 					animate={inView ? 'visible' : 'hidden'}
 					variants={listVariants}
@@ -43,7 +43,7 @@ export default function SkillsList({ competenciesList }: { competenciesList: Ski
 							</span>
 						</motion.li>
 					))}
-				</motion.ol>
+				</motion.ul>
 			</div>
 		</div>
 	);

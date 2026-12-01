@@ -3,7 +3,7 @@ import { type ReactNode } from 'react';
 
 import { type Project } from '@/types/actionsTypes/actionsTypes';
 
-function ProseBlock({ text }: { text: string }) {
+function ProseBlock({ text, compact = false }: { text: string; compact?: boolean }) {
 	const blocks = text
 		.split(/\n{2,}/)
 		.map(b => b.trim())
@@ -17,7 +17,14 @@ function ProseBlock({ text }: { text: string }) {
 
 				if (looksLikeList) {
 					return (
-						<ul key={index} className='list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-ink-1 xl:text-base'>
+						<ul
+							key={index}
+							className={
+								compact
+									? 'list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink-2'
+									: 'list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-ink-1 xl:text-base'
+							}
+						>
 							{lines.map((line, i) => (
 								<li key={i}>{line.replace(/^[-•*]\s|^\d+[.)]\s/, '')}</li>
 							))}
@@ -37,7 +44,14 @@ function ProseBlock({ text }: { text: string }) {
 				}
 
 				return (
-					<p key={index} className='text-pretty text-[15px] leading-relaxed text-ink-1 xl:text-base xl:leading-[1.7]'>
+					<p
+						key={index}
+						className={
+							compact
+								? 'text-pretty text-sm leading-relaxed text-ink-2'
+								: 'text-pretty text-[15px] leading-relaxed text-ink-1 xl:text-base xl:leading-[1.7]'
+						}
+					>
 						{block}
 					</p>
 				);
@@ -61,15 +75,40 @@ export default async function DisplayGoalDescription({
 	selectedProject,
 	locale,
 	variant = 'default',
+	part = 'all',
 }: {
 	selectedProject: Project;
 	locale: string;
 	variant?: 'default' | 'pen';
+	part?: 'all' | 'goal' | 'assumptions';
 }) {
 	const t = await getTranslations('projectDetailsPage');
 
 	const goal = locale === 'en' ? selectedProject.goal : selectedProject.goal_pl;
 	const longText = locale === 'en' ? selectedProject.long_text : selectedProject.long_text_pl;
+
+	if (variant === 'pen' && part === 'assumptions') {
+		if (!longText) return null;
+		return (
+			<section className='max-w-[70ch]'>
+				<h2 className='font-display text-lg font-medium tracking-tight text-ink-1'>{t('assumptionsLabel')}</h2>
+				<div className='mt-3'>
+					<ProseBlock text={longText} compact />
+				</div>
+			</section>
+		);
+	}
+
+	if (variant === 'pen' && part === 'goal') {
+		if (!goal) return null;
+		return (
+			<BezelCard title={t('goalLabel')}>
+				<p className='max-w-[70ch] text-pretty text-[15px] leading-relaxed text-ink-1 xl:text-base xl:leading-[1.7]'>
+					{goal}
+				</p>
+			</BezelCard>
+		);
+	}
 
 	if (variant === 'pen') {
 		return (

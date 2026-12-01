@@ -64,9 +64,9 @@ export default async function HomePage() {
 						}
 					/>
 					<ExperienceSection experiences={data?.experience} />
+					<ProjectsSection projects={data?.projects} />
 					<SkillsSection skills={data?.skills} />
 					<CertsCoursesSection courses={data?.courses} />
-					<ProjectsSection projects={data?.projects} />
 					<ContactSection />
 					<HomeFooter />
 				</div>

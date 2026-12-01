@@ -6,7 +6,6 @@ import DisplayConclusion from '@/components/project-details-page/components/Disp
 import DisplayGoalDescription from '@/components/project-details-page/components/DisplayGoalDescription';
 import GallerySection from '@/components/project-details-page/components/GallerySection';
 import ProjectDetailsExpandedHero from '@/components/project-details-page/ProjectDetailsExpandedHero';
-import ProjectDetailsMetaRow from '@/components/project-details-page/ProjectDetailsMetaRow';
 import ProjectDetailsFooterNav from '@/components/project-details-page/ProjectDetailsFooterNav';
 
 import { type Project } from '@/types/actionsTypes/actionsTypes';
@@ -29,10 +28,12 @@ function leadFromProject(project: Project, locale: string) {
 		: project.description_pl || project.project_description || '';
 }
 
-function stackSummaryFromProject(project: Project) {
-	const parts = techChipsFromProject(project);
-	if (parts.length > 0) return parts.join(' · ');
-	return project.project_category ?? '';
+function splitLead(text: string): { sentence: string; rest: string } {
+	const trimmed = text.trim();
+	if (!trimmed) return { sentence: '', rest: '' };
+	const match = /^.+?[.!?…](?=\s|$)/.exec(trimmed);
+	if (!match || match[0].length >= trimmed.length) return { sentence: trimmed, rest: '' };
+	return { sentence: match[0].trim(), rest: trimmed.slice(match[0].length).trim() };
 }
 
 export default async function ProjectDetailsView({ selectedProject, variant = 'page' }: Props) {
@@ -43,6 +44,7 @@ export default async function ProjectDetailsView({ selectedProject, variant = 'p
 	const [imgEntry] = await getProjectImages([selectedProject]);
 	const coverSrc = imgEntry?.images?.[0];
 	const chips = techChipsFromProject(selectedProject);
+	const lead = splitLead(leadFromProject(selectedProject, locale));
 
 	const all = await getProjects();
 	const list = !('error' in all) ? all.projects : [];
@@ -64,22 +66,28 @@ export default async function ProjectDetailsView({ selectedProject, variant = 'p
 				project={selectedProject}
 				coverSrc={coverSrc}
 				techChips={chips}
-				leadText={leadFromProject(selectedProject, locale)}
+				leadText={lead.sentence}
 				navMode={navMode}
 			/>
 			<div className='mx-auto flex w-full min-w-0 max-w-[1440px] flex-col gap-10 px-5 py-12 md:gap-12 xl:px-12 xl:pb-20 xl:pt-16'>
-				<DisplayGoalDescription selectedProject={selectedProject} locale={locale} variant='pen' />
-				<GallerySection
-					projectId={selectedProject.id}
-					projectName={selectedProject.project_name}
+				{lead.rest ? (
+					<p className='max-w-[70ch] text-pretty text-sm leading-relaxed text-ink-2'>{lead.rest}</p>
+				) : null}
+				<DisplayGoalDescription selectedProject={selectedProject} locale={locale} variant='pen' part='goal' />
+				<div id='projectGallery' tabIndex={-1} className='scroll-mt-8 py-4 outline-none xl:py-10'>
+					<GallerySection
+						projectId={selectedProject.id}
+						projectName={selectedProject.project_name}
+						variant='pen'
+					/>
+				</div>
+				<DisplayGoalDescription
+					selectedProject={selectedProject}
+					locale={locale}
 					variant='pen'
+					part='assumptions'
 				/>
 				<DisplayConclusion selectedProject={selectedProject} locale={locale} variant='pen' />
-				<ProjectDetailsMetaRow
-					stackSummary={stackSummaryFromProject(selectedProject)}
-					demoUrl={selectedProject.project_URL}
-					repoUrl={selectedProject.repo ?? null}
-				/>
 				{!isIntercept ? <ProjectDetailsFooterNav prev={prev} next={next} /> : null}
 			</div>
 			<ContactModal />

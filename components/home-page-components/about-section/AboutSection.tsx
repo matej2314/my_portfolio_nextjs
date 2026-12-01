@@ -1,4 +1,4 @@
-import { getTranslations, getLocale } from 'next-intl/server';
+import { getTranslations } from 'next-intl/server';
 
 import DescriptionContent from './components/DescriptionContent';
 import MetricsSection from './components/MetricsSection';
@@ -35,7 +35,7 @@ export default async function AboutSection({ aboutText }: { aboutText: AboutText
 			<SectionHeading index={t('aboutSection.sectionIndex')} title={t('aboutSection.title')} />
 			<SectionBody>
 				<MetricsSection metrics={metrics} />
-				<DescriptionContent description={description} cvHref={cvHref} cvFileName={cvFileName} />
+				<DescriptionContent description={description} />
 			</SectionBody>
 		</SectionShell>
 	);

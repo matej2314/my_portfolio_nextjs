@@ -18,15 +18,11 @@ export default async function DisplayConclusion({
 
 	if (variant === 'pen') {
 		return (
-			<section className='rounded-[var(--radius-shell)] border border-line bg-surface-1/50 p-1.5 shadow-ambient'>
-				<div className='rounded-[var(--radius-core)] border border-line-soft bg-surface-2 p-6 shadow-inner-top xl:p-8'>
-					<h2 className='font-mono text-[0.6875rem] font-medium uppercase tracking-[0.2em] text-brand'>
-						{t('conclusion')}
-					</h2>
-					<p className='mt-5 max-w-[70ch] text-pretty text-[15px] leading-relaxed text-ink-1 xl:text-base xl:leading-[1.7]'>
-						{text}
-					</p>
-				</div>
+			<section className='border-t border-line pt-10'>
+				<h2 className='font-display text-2xl font-medium tracking-tight text-ink-0 xl:text-3xl'>{t('conclusion')}</h2>
+				<p className='mt-4 max-w-[38ch] text-pretty font-display text-xl leading-snug text-ink-1 xl:text-2xl'>
+					{text}
+				</p>
 			</section>
 		);
 	}

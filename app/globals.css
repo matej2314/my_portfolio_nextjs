@@ -28,8 +28,8 @@
 
 	--color-ink-0: oklch(0.97 0.003 255);
 	--color-ink-1: oklch(0.82 0.006 255);
-	--color-ink-2: oklch(0.64 0.008 255);
-	--color-ink-3: oklch(0.5 0.01 255);
+	--color-ink-2: oklch(0.74 0.008 255);
+	--color-ink-3: oklch(0.66 0.01 255);
 
 	--color-state-success: oklch(0.84 0.13 128);
 	--color-state-error: oklch(0.68 0.17 25);
