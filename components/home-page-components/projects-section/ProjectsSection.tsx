@@ -23,7 +23,7 @@ export default async function ProjectsSection({ projects }: { projects: GetProje
 	return (
 		<SectionShell id='projectsSection'>
 			<SectionHeading index={t('sectionIndex')} title={t('title')} lead={t('description')} />
-			<SectionBody className='min-w-0 overflow-x-hidden'>
+			<SectionBody className='min-w-0 overflow-x-clip'>
 				<ProjectsGrid projects={projects.projects} images={images} />
 			</SectionBody>
 		</SectionShell>

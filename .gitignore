@@ -48,3 +48,5 @@ logs
 .gitignore
 docs/documentation.md
 MCP.md
+
+graphify-out/

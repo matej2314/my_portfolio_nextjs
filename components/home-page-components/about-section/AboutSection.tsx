@@ -1,4 +1,4 @@
-import { getTranslations, getLocale } from 'next-intl/server';
+import { getTranslations } from 'next-intl/server';
 
 import DescriptionContent from './components/DescriptionContent';
 import MetricsSection from './components/MetricsSection';
@@ -8,12 +8,9 @@ import SectionBody from '@/components/home-page-components/shared/SectionBody';
 import { metricsArray } from '@/lib/arrays/metricsArray';
 
 import { type AboutTextType } from '@/types/actionsTypes/actionsTypes';
-import { getCvHref } from '@/lib/utils/getCvHref';
 
 export default async function AboutSection({ aboutText }: { aboutText: AboutTextType | null | undefined }) {
 	const t = await getTranslations('homePage');
-	const locale = await getLocale();
-	const { cvHref, cvFileName } = getCvHref(locale);
 	const metrics = metricsArray.map(m => ({
 		stat: m.stat,
 		label: t(`aboutSection.metricLabels.${m.id}`),
@@ -26,7 +23,7 @@ export default async function AboutSection({ aboutText }: { aboutText: AboutText
 			<SectionHeading index={t('aboutSection.sectionIndex')} title={t('aboutSection.title')} />
 			<SectionBody>
 				<MetricsSection metrics={metrics} />
-				<DescriptionContent description={description} cvHref={cvHref} cvFileName={cvFileName} />
+				<DescriptionContent description={description} />
 			</SectionBody>
 		</SectionShell>
 	);

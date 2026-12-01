@@ -10,6 +10,8 @@ type SectionShellProps = {
 	divider?: boolean;
 	/** Skip the 12-col editorial grid — children manage their own layout. */
 	ungrid?: boolean;
+	/** Tighter vertical rhythm for sections that sit after the proof. */
+	compact?: boolean;
 };
 
 export default function SectionShell({
@@ -18,6 +20,7 @@ export default function SectionShell({
 	className,
 	divider = true,
 	ungrid = false,
+	compact = false,
 }: SectionShellProps) {
 	return (
 		<section id={id} tabIndex={-1} className={cn('relative w-full', className)}>
@@ -25,7 +28,8 @@ export default function SectionShell({
 
 			<div
 				className={cn(
-					'relative mx-auto w-full max-w-[1440px] px-4 py-14 min-[481px]:py-28 xl:px-12 xl:py-40',
+					'relative mx-auto w-full max-w-[1440px] px-4 xl:px-12',
+					compact ? 'py-10 min-[481px]:py-14 xl:py-16' : 'py-14 min-[481px]:py-28 xl:py-40',
 					!ungrid && 'xl:grid xl:grid-cols-12 xl:gap-x-12 xl:gap-y-0',
 				)}
 			>

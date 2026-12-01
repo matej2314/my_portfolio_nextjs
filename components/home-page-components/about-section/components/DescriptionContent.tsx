@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { Icon } from '@iconify/react';
 import { motion, useInView, useReducedMotion } from 'motion/react';
 import { useRef } from 'react';
@@ -11,14 +10,12 @@ import { cn } from '@/lib/utils/utils';
 
 interface DescriptionContentProps {
 	description: string;
-	cvHref: string;
-	cvFileName: string;
 }
 
 const EASE_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const VIEWPORT = { once: true, amount: 0.25 } as const;
 
-export default function DescriptionContent({ description, cvHref, cvFileName }: DescriptionContentProps) {
+export default function DescriptionContent({ description }: DescriptionContentProps) {
 	const t = useTranslations('homePage');
 	const rootRef = useRef<HTMLDivElement>(null);
 	const inView = useInView(rootRef, VIEWPORT);
@@ -42,21 +39,23 @@ export default function DescriptionContent({ description, cvHref, cvFileName }: 
 				animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
 				transition={{ duration: 0.5, ease: EASE_EXPO, delay: 0.12 }}
 			>
-				<Link
-					href={cvHref}
-					download={cvFileName}
-					className={cn(
+				<NavLink
+					variant='home'
+					pathName='#contactSection'
+					title={t('baseSection.contactTxt')}
+					aria-label={t('baseSection.contactTxt')}
+					linkClass={cn(
 						'group inline-flex items-center gap-2 rounded-full bg-brand py-1.5 pl-6 pr-1.5 text-sm font-medium text-surface-0',
 						'transition-[background-color,transform] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]',
 						'hover:bg-brand-bright active:scale-[0.98]',
 						'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-0',
 					)}
 				>
-					{t('aboutSection.downloadCv')}
-					<span className='flex size-9 items-center justify-center rounded-full bg-surface-0/10 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-y-0.5 group-hover:scale-105'>
-						<Icon icon='ph:arrow-down-light' width={16} height={16} aria-hidden />
+					{t('baseSection.contactTxt')}
+					<span className='flex size-9 items-center justify-center rounded-full bg-surface-0/10 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-0.5 group-hover:-translate-y-px group-hover:scale-105'>
+						<Icon icon='ph:arrow-up-right-light' width={16} height={16} aria-hidden />
 					</span>
-				</Link>
+				</NavLink>
 
 				<NavLink
 					variant='home'

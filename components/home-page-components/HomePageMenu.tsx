@@ -5,7 +5,7 @@ export default function HomePageMenu() {
 	return (
 		<section
 			id='home-page-menu'
-			className='sticky top-0 z-30 w-full xl:top-4 xl:pt-4'
+			className='pointer-events-auto w-full'
 		>
 			<BaseMenu array={homeMenuArray} />
 		</section>

@@ -1,4 +1,3 @@
-import FloatingContactBox from '@/components/floating-contact-box/FloatingContactBox';
 import FloatingChatBox from '@/components/floating-chat-box/FloatingChatBox';
 import FloatingActionsDock from '@/components/floating-actions/FloatingActionsDock';
 import ContentContainer from '@/components/ContentContainer';
@@ -32,7 +31,6 @@ export default async function HomePageLayout({
 					<FloatingPanelsProvider>
 						<HomeContent>{children}</HomeContent>
 						{projectModal}
-						<FloatingContactBox />
 						<FloatingChatBox />
 						<FloatingActionsDock />
 					</FloatingPanelsProvider>

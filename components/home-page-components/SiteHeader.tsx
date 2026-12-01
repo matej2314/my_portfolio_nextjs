@@ -19,7 +19,7 @@ export default function SiteHeader({ variant }: SiteHeaderProps) {
     }
 
     return (
-        <header id="headerSection" className="relative z-30 w-full">
+        <header id="headerSection" className="pointer-events-none sticky top-0 z-30 w-full xl:top-4">
             {SelectedMenu}
         </header>
     );

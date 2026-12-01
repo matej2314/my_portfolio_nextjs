@@ -3,7 +3,6 @@
 import { useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { LayoutGroup, motion } from 'motion/react';
-import { Icon } from '@iconify/react';
 import { useClickOutside } from '@/hooks/useClickOutside';
 import { useTranslations } from 'next-intl';
 import { useDeviceType } from '@/hooks/useDeviceType';
@@ -64,14 +63,14 @@ export default function BaseMenu({ array }: { array: MenuItem[] }) {
 				<div className='flex shrink-0 items-center gap-2 pl-1'>
 					{showLanguageSwitcher ? <LanguageSwitcher /> : null}
 					{resumeItem ? (
-						<div ref={cvClusterRef} className='relative w-fit'>
+						<div ref={cvClusterRef} className='relative flex self-stretch'>
 							<button
 								type='button'
 								onClick={() => setIsCvOpen(open => !open)}
 								className={cn(
-									'group inline-flex h-[32px] items-center gap-1.5 rounded-full bg-brand py-0 pl-3.5 pr-1 text-[12px] font-medium text-surface-0',
-									'transition-[background-color,transform] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]',
-									'hover:bg-brand-bright active:scale-[0.98]',
+									'inline-flex h-full items-center rounded-full border border-line bg-surface-0/60 px-3.5 text-[12px] font-medium text-ink-1',
+									'transition-[border-color,color,background-color] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]',
+									'hover:border-brand-line hover:text-ink-0',
 									'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-0',
 								)}
 								aria-expanded={isCvOpen}
@@ -79,9 +78,6 @@ export default function BaseMenu({ array }: { array: MenuItem[] }) {
 								aria-label={t(`mainMenu.${resumeItem.label}`)}
 							>
 								{t(`mainMenu.${resumeItem.label}`)}
-								<span className='flex size-6 items-center justify-center rounded-full bg-surface-0/10 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-0.5 group-hover:-translate-y-px group-hover:scale-105'>
-									<Icon icon='ph:arrow-up-right-light' width={14} height={14} aria-hidden />
-								</span>
 							</button>
 							{isCvOpen ? <CvSelectorWrapper /> : null}
 						</div>

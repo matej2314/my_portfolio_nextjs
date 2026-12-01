@@ -52,7 +52,7 @@ function CourseCard({
 		>
 			<div
 				ref={cardRef}
-				className='spotlight flex flex-col gap-3 rounded-[var(--radius-core)] border border-line-soft bg-surface-2 p-5 shadow-inner-top'
+				className='spotlight flex flex-col gap-2 rounded-[var(--radius-core)] border border-line-soft bg-surface-2 p-4 shadow-inner-top'
 			>
 				<p className='font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-ink-3'>
 					{courseYear(course)}
@@ -76,7 +76,7 @@ export default function CoursesByCategoryGrid({ columns }: { columns: CoursesCol
 	const columnSteps = useMemo(() => buildColumnSteps(columnsReversed), [columnsReversed]);
 
 	return (
-		<div ref={gridRef} className='flex flex-col gap-10'>
+		<div ref={gridRef} className='flex flex-col gap-6'>
 			{columnsReversed.map((col, colIndex) => {
 				const { titleStep, itemSteps } = columnSteps[colIndex]!;
 				return (

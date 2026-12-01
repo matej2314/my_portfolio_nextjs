@@ -45,21 +45,23 @@ export default async function HomePage() {
 			className='no-scrollbar z-0 flex h-[100dvh] max-h-[100dvh] w-full min-w-0 flex-col items-stretch overflow-x-hidden overflow-y-auto'
 		>
 			<ScrollProgressBar />
-			<div className='flex h-fit w-full min-w-0 flex-col items-stretch justify-start'>
+			<div className='relative flex h-fit w-full min-w-0 flex-col items-stretch justify-start'>
+				<div className='pointer-events-none absolute inset-0 z-30'>
+					<SiteHeader variant='home' />
+				</div>
 				{/* Shared atmosphere behind menu + hero */}
 				<div className='relative flex min-h-[88dvh] w-full shrink-0 flex-col xl:min-h-[100dvh]'>
 					<HeroScene />
 					<div className='relative z-[1] flex min-h-0 w-full flex-1 flex-col'>
-						<SiteHeader variant='home' />
 						<BaseSection />
 					</div>
 				</div>
 				<div className='flex w-full flex-col'>
 					<AboutSection aboutText={data?.aboutMe && 'aboutMe' in data.aboutMe ? data.aboutMe.aboutMe : undefined} />
 					<ExperienceSection experiences={data?.experience} />
+					<ProjectsSection projects={data?.projects} />
 					<SkillsSection skills={data?.skills} />
 					<CertsCoursesSection courses={data?.courses} />
-					<ProjectsSection projects={data?.projects} />
 					<ContactSection />
 					<HomeFooter />
 				</div>

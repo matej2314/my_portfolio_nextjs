@@ -56,7 +56,7 @@
 			"visitWebsite": "Strona internetowa pracodawcy"
 		},
 		"skillsSection": {
-			"sectionIndex": "03",
+			"sectionIndex": "04",
 			"title": "Umiejętności",
 			"subtitle": "Kompetencje inżynierskie, które wykorzystuję w projektach, oraz stack technologiczny — narzędzia i frameworki z codziennej pracy.",
 			"toolsSubsectionTitle": "Stack i narzędzia",
@@ -97,7 +97,7 @@
 			}
 		},
 		"certsSection": {
-			"sectionIndex": "04",
+			"sectionIndex": "05",
 			"title": "Szkolenia i certyfikaty",
 			"subtitle": "Kursy i certyfikaty uzupełniam praktyką w projektach - od React i Node po bezpieczeństwo i bazy danych. Najważniejsze jest dla mnie łączenie wiedzy z realnymi wdrożeniami.",
 			"fetchError": "Nie udało się wczytać kursów.",
@@ -111,7 +111,7 @@
 			}
 		},
 		"projectsSection": {
-			"sectionIndex": "05",
+			"sectionIndex": "03",
 			"title": "Projekty",
 			"description": "Kliknij kartę - przechodzi w pełnoekranowy widok szczegółów (nad przyciemnioną stroną). W środku: cel, założenia, galeria i podsumowanie.",
 			"openDetails": "Otwórz szczegóły →",
@@ -204,6 +204,7 @@
 		"assumptionsLabel": "Założenia",
 		"metaDemo": "Demo",
 		"metaRepo": "Repo",
+		"continueReading": "Czytaj dalej",
 		"galleryLabel": "Galeria",
 		"openLightbox": "Otwórz zdjęcie",
 		"closeLightbox": "Zamknij galerię",

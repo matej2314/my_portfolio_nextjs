@@ -31,7 +31,7 @@ export default function ToolsGrid({ columns }: { columns: SkillsGridColumn[] }) 
 	const columnSteps = useMemo(() => buildColumnSteps(columns), [columns]);
 
 	return (
-		<div ref={gridRef} className='mt-2 flex flex-col gap-6'>
+		<div ref={gridRef} className='mt-1 flex flex-col gap-4'>
 			<motion.h3
 				className='font-mono text-[0.6875rem] font-medium uppercase tracking-[0.2em] text-brand'
 				initial={reduced ? false : { opacity: 0, y: 10 }}
@@ -41,7 +41,7 @@ export default function ToolsGrid({ columns }: { columns: SkillsGridColumn[] }) 
 				{t('toolsSubsectionTitle')}
 			</motion.h3>
 
-			<div className='grid grid-cols-2 gap-8 sm:gap-10 md:grid-cols-3 xl:grid-cols-4 xl:gap-12'>
+			<div className='grid grid-cols-2 gap-5 sm:gap-6 md:grid-cols-3 xl:grid-cols-4 xl:gap-8'>
 				{columns.map((col, colIndex) => {
 					const { titleStep, itemSteps } = columnSteps[colIndex]!;
 					return (
@@ -88,8 +88,8 @@ export default function ToolsGrid({ columns }: { columns: SkillsGridColumn[] }) 
 												<div
 													className={cn(
 														'group flex cursor-default items-center gap-3 rounded-[var(--radius-chip)] border border-line bg-surface-1/60 py-1.5 pl-1.5 pr-3',
-														'transition-[transform,border-color,background-color] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]',
-														'hover:-translate-y-0.5 hover:border-brand-line hover:bg-surface-2',
+														'transition-[border-color,background-color] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]',
+														'hover:border-brand-line hover:bg-surface-2',
 													)}
 												>
 													<span className='flex size-8 shrink-0 items-center justify-center rounded-[calc(var(--radius-chip)-0.25rem)] bg-surface-3/80'>

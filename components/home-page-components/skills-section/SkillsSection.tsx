@@ -34,13 +34,13 @@ export default async function SkillsSection({ skills }: { skills: GetSkillsType 
 	const competenciesList = skills.skills.filter(skill => skill.isTool === false);
 
 	return (
-		<SectionShell id='skillsSection'>
+		<SectionShell id='skillsSection' compact>
 			<SectionHeading
 				index={t('skillsSection.sectionIndex')}
 				title={t('skillsSection.title')}
 				lead={t('skillsSection.subtitle')}
 			/>
-			<SectionBody>
+			<SectionBody className='gap-6 xl:gap-8'>
 				<SkillsList competenciesList={competenciesList} />
 				{columns.length === 0 ? (
 					<p className='text-ink-3'>{t('skillsSection.emptyState')}</p>

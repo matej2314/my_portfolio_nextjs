@@ -51,7 +51,7 @@ function TrackChrome({
 					style={{ width: `${progress}%` }}
 				/>
 			</div>
-			<div className='flex items-center gap-2'>
+			<div className='flex shrink-0 items-center gap-2'>
 				<button
 					type='button'
 					aria-label={prevLabel}
@@ -127,7 +127,7 @@ export const ProjectsTrack = ({
 				role='region'
 				aria-roledescription='carousel'
 				aria-label={ariaLabel}
-				className='touch-pan-x overscroll-x-contain overflow-x-auto overflow-y-hidden scroll-smooth outline-none [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
+				className='@container touch-pan-x overscroll-x-contain overflow-x-auto overflow-y-hidden scroll-smooth outline-none [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
 				style={{ WebkitOverflowScrolling: 'touch' }}
 			>
 				<motion.ul
@@ -145,8 +145,8 @@ export const ProjectsTrack = ({
 							className={cn(
 								'shrink-0 snap-center snap-always',
 								index === 0
-									? 'w-[min(28rem,calc(100vw-2.5rem))] xl:w-[min(32rem,calc(58vw-2rem))]'
-									: 'w-[min(22rem,calc(100vw-2.5rem))] xl:w-[min(24rem,calc(42vw-2rem))]',
+									? 'w-[88cqw] sm:w-[72cqw] xl:w-[58cqw]'
+									: 'w-[80cqw] sm:w-[60cqw] xl:w-[42cqw]',
 							)}
 						>
 							{flightProjectId === slide.project.id ? (
@@ -176,8 +176,8 @@ export const ProjectsTrack = ({
 								'pl-0',
 								// vw-based basis avoids cyclic % sizing that inflated the page past the viewport
 								index === 0
-									? 'basis-[min(28rem,calc(100vw-2.5rem))] xl:basis-[58%]'
-									: 'basis-[min(22rem,calc(100vw-2.5rem))] xl:basis-[42%]',
+									? 'basis-[88%] sm:basis-[72%] xl:basis-[58%]'
+									: 'basis-[80%] sm:basis-[60%] xl:basis-[42%]',
 							)}
 						>
 							<motion.div

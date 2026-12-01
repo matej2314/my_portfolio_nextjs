@@ -107,7 +107,7 @@ export default function MobileMenu({ array }: { array: MenuItem[] }) {
 
 	return (
 		<section aria-label='Mobile menu' role='navigation' id='mobile-menu-wrapper' className='pointer-events-none'>
-			<div className='pointer-events-auto fixed left-4 top-4 z-[60] flex size-11 items-center justify-center rounded-full border border-line bg-surface-1/80 text-brand backdrop-blur-xl'>
+			<div className='pointer-events-auto fixed left-4 top-2 z-[60] flex size-11 items-center justify-center rounded-full border border-line bg-surface-1/80 text-brand backdrop-blur-xl'>
 				<MLetter mode='button' size={26} aria-hidden />
 			</div>
 
@@ -119,7 +119,7 @@ export default function MobileMenu({ array }: { array: MenuItem[] }) {
 				aria-label='Toggle mobile menu'
 				onClick={() => setIsOpen(prev => ({ ...prev, menu: !prev.menu }))}
 				className={cn(
-					'pointer-events-auto fixed right-4 top-4 z-[60] flex size-11 items-center justify-center rounded-full',
+					'pointer-events-auto fixed right-4 top-2 z-[60] flex size-11 items-center justify-center rounded-full',
 					'border border-line bg-surface-1/80 text-ink-0 backdrop-blur-xl',
 					'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60',
 				)}

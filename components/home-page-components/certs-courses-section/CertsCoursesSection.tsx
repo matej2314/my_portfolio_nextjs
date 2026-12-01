@@ -29,13 +29,13 @@ export default async function CertsCoursesSection({ courses }: { courses: GetCou
 	}));
 
 	return (
-		<SectionShell id='certsSection'>
+		<SectionShell id='certsSection' compact>
 			<SectionHeading
 				index={t('certsSection.sectionIndex')}
 				title={t('certsSection.title')}
 				lead={t('certsSection.subtitle')}
 			/>
-			<SectionBody>
+			<SectionBody className='gap-6 xl:gap-8'>
 				{columns.length === 0 || columns.every(c => c.items.length === 0) ? (
 					<p className='text-ink-3'>{t('certsSection.emptyState')}</p>
 				) : (
