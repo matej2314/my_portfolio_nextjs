@@ -8,7 +8,6 @@ import SectionBody from '@/components/home-page-components/shared/SectionBody';
 import { metricsArray } from '@/lib/arrays/metricsArray';
 
 import { type AboutTextType } from '@/types/actionsTypes/actionsTypes';
-import { getCvHref } from '@/lib/utils/getCvHref';
 
 function leadingCount(stat: string): number | null {
 	const match = stat.match(/^(\d+)/);
@@ -17,8 +16,6 @@ function leadingCount(stat: string): number | null {
 
 export default async function AboutSection({ aboutText }: { aboutText: AboutTextType | null | undefined }) {
 	const t = await getTranslations('homePage');
-	const locale = await getLocale();
-	const { cvHref, cvFileName } = getCvHref(locale);
 	const metrics = metricsArray.map(m => {
 		const count = leadingCount(m.stat);
 		const key = `aboutSection.metricLabels.${m.id}`;

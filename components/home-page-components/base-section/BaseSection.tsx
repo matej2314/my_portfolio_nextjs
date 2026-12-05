@@ -1,6 +1,5 @@
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 
-import { getCvHref } from "@/lib/utils/getCvHref";
 import { defaultData } from "@/lib/defaultData";
 
 import HeroTitle from "./components/HeroTitle";
@@ -12,9 +11,6 @@ import HeroMetaRail from "./components/HeroMetaRail";
 
 export default async function BaseSection() {
   const t = await getTranslations("homePage");
-  const locale = await getLocale();
-  const { cvHref, cvFileName } = getCvHref(locale);
-  const stack = defaultData.baseSectionSubHeader.content.join(" · ");
   const availableForWork = defaultData.baseSectionSubHeader.availableForWork;
   return (
     <section
@@ -34,13 +30,12 @@ export default async function BaseSection() {
           <p className="mt-5 max-w-[58ch] text-pretty text-base leading-relaxed text-ink-1 xl:text-lg xl:leading-[1.65]">
             {t("baseSection.baseDescription")}
           </p>
-          <HeroCtas cvHref={cvHref} cvFileName={cvFileName} />
+          <HeroCtas />
         </div>
 
         <div className="xl:col-span-5 xl:flex xl:justify-end">
           <HeroMetaRail
             location={t("baseSection.metaLocation")}
-            stack={stack}
             year={t("baseSection.metaYear")}
           />
         </div>
